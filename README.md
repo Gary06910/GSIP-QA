@@ -20,12 +20,7 @@ GSIP-QA fuses rendered-view, native Gaussian, and GRG representations for percep
 
 ## 💻 Code and Models
 
-The code and pretrained models are currently under preparation. The release will include:
-
-- Training and evaluation code for GSIP-QA.
-- Model checkpoints and configuration files.
-
-**Stay tuned!** The complete release will be available before the official publication of the paper.
+**Coming Soon!** The code and pretrained models will be released before the official publication of the paper.
 
 ## Citation
 
