@@ -1,14 +1,42 @@
-# GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment
+<div align="center">
+  <h1>GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment</h1>
+  <p><strong><em>AAAI 2027 Main Technical Track</em></strong></p>
+  <p>
+    Ruijie Sun<sup>1</sup>,
+    Jian Xiong<sup>1,†</sup>,
+    Mingkai Chen<sup>1</sup>
+  </p>
+  <p>
+    <sup>1</sup> Nanjing University of Posts and Telecommunications
+    <br>
+    <sup>†</sup> Corresponding author: Jian Xiong
+  </p>
+  <p>
+    <a href="./README.md"><img alt="English" src="https://img.shields.io/badge/Language-English-blue"></a>
+    <a href="./README_zh.md"><img alt="中文" src="https://img.shields.io/badge/Language-%E4%B8%AD%E6%96%87-red"></a>
+  </p>
+</div>
 
-🎉 Accepted to the Association for the Advancement of Artificial Intelligence Conference (AAAI), 2027!
+## 📢 News
+
+- **[2026-12-01]** Our paper was accepted by **AAAI 2027**.
+
+## 📜 Introduction
+
+GSIP-QA is a no-reference 3D Gaussian Splatting quality assessment method that explicitly models local relational geometry among neighboring Gaussian primitives. It introduces **Gaussian Relational Geometry (GRG)** to organize local relation instances as chain and closure relations, then fuses the GRG, rendered-view, and native Gaussian representations for perceptual quality prediction.
+
+The overall framework of GSIP-QA is shown below.
+
+<p align="center">
+  <img src="./assets/gsip-qa-framework.png" alt="Overall framework of GSIP-QA" width="100%">
+</p>
+<p align="center"><em>Overall framework of GSIP-QA.</em></p>
 
 ## 🌟 Major Contributions
 
-We introduce **GSIP-QA**, a no-reference 3D Gaussian Splatting quality assessment method that explicitly models local relational geometry among neighboring Gaussian primitives.
-
 ### 1. 📐 Gaussian Relational Geometry
 
-We introduce **Gaussian Relational Geometry (GRG)** as an explicit source of structural information complementary to rendered-view appearance and native Gaussian attributes. GRG organizes local relations among neighboring Gaussian primitives as chain and closure relations.
+We introduce **GRG** as an explicit source of structural information complementary to rendered-view appearance and native Gaussian attributes. GRG organizes local relations among neighboring Gaussian primitives as chain and closure relations.
 
 ### 2. 🧱 Structure-Aware Relation Modeling
 
