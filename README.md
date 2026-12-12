@@ -46,9 +46,9 @@ GRG uses log edge length, unsigned normal angle, and direction drift to characte
 
 GSIP-QA fuses rendered-view, native Gaussian, and GRG representations for perceptual quality prediction. Experiments on 3DGS-QA and MUGSQA show that GSIP-QA achieves state-of-the-art performance across all reported metrics.
 
-## 💻 Code and Models
+## 💻 Code
 
-**Coming Soon!** The code and pretrained models will be released before the official publication of the paper.
+**Coming Soon!** The GSIP-QA source code will be released before the paper is officially published.
 
 ## Citation
 
