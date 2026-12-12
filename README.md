@@ -17,42 +17,25 @@
   </p>
 </div>
 
-## 📢 News
+**December 1, 2026** · Our paper was accepted to AAAI 2027.
 
-- **[2026-12-01]** Our paper was accepted by **AAAI 2027**.
+## Code
 
-## 📜 Introduction
+We will release the GSIP-QA source code here before the paper is published.
 
-GSIP-QA is a no-reference 3D Gaussian Splatting quality assessment method that explicitly models local relational geometry among neighboring Gaussian primitives. It introduces **Gaussian Relational Geometry (GRG)** to organize local relation instances as chain and closure relations, then fuses the GRG, rendered-view, and native Gaussian representations for perceptual quality prediction.
+## Overview
 
-The overall framework of GSIP-QA is shown below.
+GSIP-QA estimates the perceptual quality of a 3D Gaussian Splatting (3DGS) reconstruction without a pristine reference. It combines features from rendered views and individual Gaussians with **Gaussian Relational Geometry (GRG)**, which describes how neighboring Gaussians are arranged.
 
-<p align="center">
-  <img src="./assets/gsip-qa-framework.png" alt="Overall framework of GSIP-QA" width="100%">
-</p>
-<p align="center"><em>Overall framework of GSIP-QA.</em></p>
+![GSIP-QA framework](./assets/gsip-qa-framework.png)
 
-## 🌟 Major Contributions
+GRG traces short paths between Gaussian centers. The path `i → j → k` is a chain. Adding the edge `k → i` gives a closure. Along each path, we measure log edge lengths, unsigned angles between local normals, and direction drift.
 
-### 1. 📐 Gaussian Relational Geometry
+We select and summarize representative paths separately for chains and closures. The structured readout processes the two summaries both individually and together.
 
-We introduce **GRG** as an explicit source of structural information complementary to rendered-view appearance and native Gaussian attributes. GRG organizes local relations among neighboring Gaussian primitives as chain and closure relations.
-
-### 2. 🧱 Structure-Aware Relation Modeling
-
-GRG uses log edge length, unsigned normal angle, and direction drift to characterize spatial separation, relative orientation, and directional evolution. Representative relation selection, type-wise aggregation, and structured readout produce a compact sample-level GRG representation.
-
-### 3. 📊 GSIP-QA Quality Prediction
-
-GSIP-QA fuses rendered-view, native Gaussian, and GRG representations for perceptual quality prediction. Experiments on 3DGS-QA and MUGSQA show that GSIP-QA achieves state-of-the-art performance across all reported metrics.
-
-## 💻 Code
-
-**Coming Soon!** The GSIP-QA source code will be released before the paper is officially published.
+On both 3DGS-QA and MUGSQA, GSIP-QA achieved the highest PLCC, SRCC, and KRCC and the lowest RMSE among the methods we compared.
 
 ## Citation
-
-If you find this project helpful for your research, please cite our paper:
 
 ```bibtex
 @inproceedings{sun2027gsipqa,
@@ -65,4 +48,4 @@ If you find this project helpful for your research, please cite our paper:
 
 ## Contact
 
-If you have any questions, please open a GitHub issue or contact us at [a15834013909@gmail.com](mailto:a15834013909@gmail.com).
+[Open an issue](https://github.com/Gary06910/GSIP-QA/issues) or email [a15834013909@gmail.com](mailto:a15834013909@gmail.com).
