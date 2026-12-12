@@ -48,7 +48,110 @@ GSIP-QA 融合渲染视图、原生高斯和 GRG 表征进行感知质量预测�
 
 ## 💻 代码
 
-**即将发布。** GSIP-QA 源代码将在论文正式出版前公开。
+[环境配置](#环境配置) · [准备数据](#准备数据) · [训练与评测](#训练与评测) · [单样本评分](#单样本评分) · [引用](#引用)
+
+GSIP-QA 根据一份高斯 PLY 和 12 张渲染视图预测质量分数。[回归模型](gsipqa/model.py) 融合以下三路表征。
+
+| 输入                      | 每个样本的表征                                      | 源码                         |
+| ------------------------- | --------------------------------------------------- | ---------------------------- |
+| 按相机顺序排列的 RGB 视图 | 12 × 768 维 CLIP 特征                              | [views.py](gsipqa/views.py)   |
+| N 个高斯基元的属性        | `log(1 + N)` 和 128 维 N3-EMA 池化特征，共 129 维 | [native.py](gsipqa/native.py) |
+| 局部链式关系与闭环关系    | 16 维高斯关系几何（GRG）统计量                      | [grg.py](gsipqa/grg.py)       |
+
+## 环境配置
+
+使用 Python 3.10–3.12，在仓库根目录安装依赖。
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 渲染环境
+
+如需从 PLY 文件渲染视图，请在同一环境中安装 [Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting) 的两个 CUDA 扩展。
+
+```bash
+git clone --recursive https://github.com/graphdeco-inria/gaussian-splatting.git
+python -m pip install --no-build-isolation ./gaussian-splatting/submodules/diff-gaussian-rasterization
+python -m pip install --no-build-isolation ./gaussian-splatting/submodules/simple-knn
+```
+
+## 准备数据
+
+下载 [3DGS-QA](https://huggingface.co/datasets/dyn2024/3DGS-QA)，将 PLY 文件放入 `data/3dgsqa/raw/`。
+
+```text
+data/3dgsqa/
+├── metadata.xlsx
+├── splits.csv
+└── raw/<id>.ply
+```
+
+将原始评分表另存为 `metadata.xlsx`。
+
+| 列名          | 内容                                               |
+| ------------- | -------------------------------------------------- |
+| `3DGS_name` | 不含扩展名的 PLY 文件名，对应目录中的 `<id>`     |
+| `Content`   | 内容标识，同一物体或场景的不同重建结果使用相同标识 |
+| `MOS`       | 数值型平均主观质量分数                             |
+
+`prepare` 和 `train` 共用一份 `splits.csv`。表头为 `fold,sample_id,split`，`sample_id` 与 `3DGS_name` 对应。每折分为 `train`、`val` 和 `test` 三组。
+
+### 渲染视图
+
+如果已有 12 张视图，按相机顺序将它们命名为 `<id>_01.png` 至 `<id>_12.png`，放入 `outputs/3dgsqa/views/`，即可直接开始[训练与评测](#训练与评测)。
+
+如需自行渲染，运行以下命令为每个样本生成 12 张视图。
+
+```bash
+python -m scripts.render_3dgsqa
+```
+
+## 训练与评测
+
+依次运行以下命令，提取特征、训练 GSIP-QA 并评测测试集上的预测结果。
+
+```bash
+python -m scripts.prepare 3dgsqa --splits data/3dgsqa/splits.csv
+python -m scripts.train 3dgsqa --splits data/3dgsqa/splits.csv
+python -m scripts.evaluate outputs/3dgsqa/models/predictions.csv
+```
+
+[`prepare.py`](scripts/prepare.py) 默认一次提取 CLIP、GRG 和 N3-EMA 三路特征。
+
+模型选择阶段用 `train` 训练 N3-EMA 编码器并计算标准化参数。[最终训练](gsipqa/training.py)时，按 CSV 中的行序合并 `train` 和 `val`，重新训练编码器并计算标准化参数。
+
+[`evaluate.py`](scripts/evaluate.py) 用测试集的原始预测分数计算 PLCC、SRCC、KRCC 和 RMSE。
+
+### 输出文件
+
+`train` 默认按 `splits.csv` 逐折训练，分别保存模型和预测结果。下方列出了第 0 折的文件和所有折的汇总结果。
+
+```text
+outputs/3dgsqa/
+├── views/<id>_01.png ... <id>_12.png
+├── features/
+│   ├── clip12_features.npy
+│   ├── grg/
+│   └── n3_ema/fold_0/final/encoder.pt
+└── models/
+    ├── fold_0/
+    │   ├── checkpoint.pt
+    │   ├── final_normalizers.npz
+    │   └── predictions.csv
+    ├── predictions.csv
+    └── fold_metrics.csv
+```
+
+## 单样本评分
+
+以 `object.ply` 为例，将 `object_01.png` 至 `object_12.png` 放入 `--views` 指定的目录。复测数据集中的样本时，请保留 PLY 原文件名，方便 `predict` 从 `encoder.pt` 中读取对应的采样序号。
+
+```bash
+python -m scripts.predict /path/to/object.ply --views /path/to/views \
+  --model outputs/3dgsqa/models/fold_0 \
+  --encoder outputs/3dgsqa/features/n3_ema/fold_0/final/encoder.pt
+```
 
 ## 引用
 

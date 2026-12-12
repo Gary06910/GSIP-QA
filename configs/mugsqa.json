@@ -1,0 +1,22 @@
+{
+  "model": {
+    "hidden_dim": 128,
+    "dropout": 0.1,
+    "attn_tau": 1.0,
+    "pool_mix_init": 1.5,
+    "grg_gate_init": -4.0
+  },
+  "training": {
+    "batch_size": 64,
+    "batch_size_eval": 128,
+    "lr": 0.0002,
+    "weight_decay": 0.001,
+    "selection_epochs": 180,
+    "selection_patience": 30,
+    "rank_loss_weight": 0.2,
+    "rank_pairs": 2048,
+    "final_train_epochs": null,
+    "seed": 47,
+    "grad_clip": 1.0
+  }
+}

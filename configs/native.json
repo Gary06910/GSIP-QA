@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "points": 8192,
+  "epochs": 40,
+  "batch_size": 8192,
+  "lr": 0.0007,
+  "weight_decay": 0.0001,
+  "recon_beta": 0.5,
+  "consistency_weight": 0.1,
+  "ema_decay": 0.995,
+  "draws": 4
+}
