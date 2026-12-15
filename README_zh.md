@@ -9,7 +9,7 @@
   <p>
     南京邮电大学
     <br>
-    <sup>†</sup> 通讯作者：熊健
+    <sup>†</sup> 通讯作者
   </p>
   <p>
     <a href="https://arxiv.org/abs/2612.21627"><img alt="arXiv 论文" src="https://img.shields.io/badge/Paper-arXiv-red"></a>

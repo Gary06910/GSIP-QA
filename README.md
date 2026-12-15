@@ -9,7 +9,7 @@
   <p>
     Nanjing University of Posts and Telecommunications
     <br>
-    <sup>†</sup> Corresponding author: Jian Xiong
+    <sup>†</sup> Corresponding author
   </p>
   <p>
     <a href="https://arxiv.org/abs/2612.21627"><img alt="Paper on arXiv" src="https://img.shields.io/badge/Paper-arXiv-red"></a>
