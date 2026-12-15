@@ -12,6 +12,7 @@
     <sup>†</sup> 通讯作者：熊健
   </p>
   <p>
+    <a href="https://arxiv.org/abs/2612.21627"><img alt="arXiv 论文" src="https://img.shields.io/badge/Paper-arXiv-red"></a>
     <a href="./README.md"><img alt="English" src="https://img.shields.io/badge/Language-English-blue"></a>
     <a href="./README_zh.md"><img alt="中文" src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87-red"></a>
   </p>
@@ -19,6 +20,7 @@
 
 ## 📢 动态
 
+- **[2026-12-15]** 论文已在 [arXiv](https://arxiv.org/abs/2612.21627) 公开。
 - **[2026-12-12]** GSIP-QA 源代码已公开。
 - **[2026-12-01]** 论文被 **AAAI 2027** 接收。
 
