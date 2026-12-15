@@ -162,10 +162,10 @@ python -m scripts.predict /path/to/object.ply --views /path/to/views \
 
 ```bibtex
 @inproceedings{sun2027gsipqa,
-  title     = {GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment},
-  author    = {Sun, Ruijie and Xiong, Jian and Chen, Mingkai},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+  title={GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment},
+  author={Sun, Ruijie and Xiong, Jian and Chen, Mingkai},
+  booktitle={Proceedings of the AAAI conference on artificial intelligence},
+  year={2027}
 }
 ```
 
