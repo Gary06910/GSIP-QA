@@ -2,12 +2,12 @@
   <h1>GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment</h1>
   <p><strong><em>AAAI 2027 Main Technical Track</em></strong></p>
   <p>
-    孙睿杰<sup>1</sup>,
-    熊健<sup>1,†</sup>,
-    陈鸣锴<sup>1</sup>
+    孙睿杰,
+    熊健<sup>†</sup>,
+    陈鸣锴
   </p>
   <p>
-    <sup>1</sup> 南京邮电大学
+    南京邮电大学
     <br>
     <sup>†</sup> 通讯作者：熊健
   </p>

@@ -2,12 +2,12 @@
   <h1>GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment</h1>
   <p><strong><em>AAAI 2027 Main Technical Track</em></strong></p>
   <p>
-    Ruijie Sun<sup>1</sup>,
-    Jian Xiong<sup>1,†</sup>,
-    Mingkai Chen<sup>1</sup>
+    Ruijie Sun,
+    Jian Xiong<sup>†</sup>,
+    Mingkai Chen
   </p>
   <p>
-    <sup>1</sup> Nanjing University of Posts and Telecommunications
+    Nanjing University of Posts and Telecommunications
     <br>
     <sup>†</sup> Corresponding author: Jian Xiong
   </p>
