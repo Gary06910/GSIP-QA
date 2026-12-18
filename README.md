@@ -22,7 +22,7 @@
 
 - **[2026-12-15]** Our paper is now available on [arXiv](https://arxiv.org/abs/2612.21627).
 - **[2026-12-12]** We released the source code for GSIP-QA.
-- **[2026-12-01]** Our paper was accepted by **AAAI 2027**.
+- **[2026-12-01]** Our paper was accepted by **AAAI 2027**!
 
 ## 📜 Introduction
 
